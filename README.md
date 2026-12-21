@@ -1,23 +1,10 @@
-# Strong Dream Map Maker &middot; [![GitHub release](https://img.shields.io/github/release/SpaiR/StrongDMM.svg?label=StrongDMM)](https://github.com/SpaiR/StrongDMM/releases/latest) [![Github All Releases](https://img.shields.io/github/downloads/SpaiR/StrongDMM/total.svg?logo=github)](https://github.com/SpaiR/StrongDMM/releases) ![CI](https://github.com/SpaiR/StrongDMM/workflows/CI/badge.svg)
+# Strong Dream Map Maker &middot; [![GitHub release](https://img.shields.io/github/release/The32bitguy/StrongDMM.svg?label=StrongDMM)](https://github.com/The32bitguy/StrongDMM/releases/latest) [![Github All Releases](https://img.shields.io/github/downloads/The32bitguy/StrongDMM/total.svg?logo=github)](https://github.com/The32bitguy/StrongDMM/releases) ![CI](https://github.com/The32bitguy/StrongDMM/workflows/CI/badge.svg)
 
-<p align="center"><b>Download StrongDMM</b></p>
-<p align="center">
-  <a href="https://bit.ly/sdmm-windows">
-    <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows download link"/>
-  </a>
-  <a href="https://bit.ly/sdmm-linux">
-    <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux download link"/>
-  </a>
-  <a href="https://bit.ly/sdmm-macos">
-    <img src="https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS download ink"/>
-  </a>
-</p>
 
 ---
+<img align="right" width="130" src="https://github.com/The32bitguy/StrongDMM/blob/main/internal/rsc/png/editor_icon.png" alt="StrongDMM Logo">
 
-<img align="right" width="150" src="https://raw.githubusercontent.com/SpaiR/StrongDMM/master/docs/sdmm-logo.png" alt="StrongDMM Logo">
-
-StrongDMM is an alternative yet robust map editor for BYOND.
+RuntimeDMM is a performance fork of StrongDMM, an alternative yet robust map editor for BYOND.
 
 It was built with the idea of creating a more flexible, fast, and extensible tool than the BYOND built-in map editor.
 The editor has the same features as DM, but provides much more and improves the general map editing experience.
