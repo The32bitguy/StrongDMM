@@ -1,4 +1,4 @@
-# v2.17.0.runtime_v1
+# v2.18.x.runtime_v1
 
 * Greatly reduced GPU rendering overhead.
 * Map edits apply faster and/or do less background processing to apply.

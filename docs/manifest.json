@@ -1,8 +1,8 @@
 {
   "name": "StrongDMM",
-  "version": "v2.17.0.runtime_v1",
+  "version": "v2.18.0.runtime_v1",
   "forceUpdate": true,
-  "description": "Fixes and minor improvements",
+  "description": "Performance pass, accurate BYOND layering",
   "downloadLinks": {
     "windows": "https://github.com/The32bitguy/StrongDMM/releases/download/%VERSION%/strongdmm-%VERSION%-x86_64-pc-windows-gnu.exe",
     "linux": "https://github.com/The32bitguy/StrongDMM/releases/download/%VERSION%/strongdmm-%VERSION%-x86_64-unknown-linux-gnu",
