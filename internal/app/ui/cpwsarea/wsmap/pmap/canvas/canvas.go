@@ -63,23 +63,20 @@ func (t *renderTarget) dispose() {
 	}
 }
 
-// The picture is composed of two layers: the map itself and the overlay which is stacked above
-// it. Each layer lives is its own texture and is redrawn only when its content or the camera
-// has changed. The layers are combined into the texture the UI shows by a small compositing pass, which runs only when a layer was redrawn.
+// The map is drawn into its own texture and gets cached and gets redrawn when the map data/ the camera has changed. overlay on top
 type Canvas struct {
 	render *render.Render
 
 	width, height float32
 
-	mapTarget       renderTarget
-	overlayTarget   renderTarget
-	compositeTarget renderTarget
+	mapTarget   renderTarget
+	finalTarget renderTarget
 
 	ClearColor Color
 }
 
 func (c *Canvas) Texture() uint32 {
-	return c.compositeTarget.texture
+	return c.finalTarget.texture
 }
 
 func (c *Canvas) Render() *render.Render {
@@ -99,8 +96,7 @@ func (c *Canvas) Dispose() {
 	window.RunLater(func() {
 		log.Print("disposing...")
 		c.mapTarget.dispose()
-		c.overlayTarget.dispose()
-		c.compositeTarget.dispose()
+		c.finalTarget.dispose()
 		c.render.Dispose()
 		log.Print("disposed")
 	})
@@ -109,11 +105,10 @@ func (c *Canvas) Dispose() {
 func New() *Canvas {
 	return &Canvas{
 		render: render.New(),
-		// The map layer is opaque. no need an alpha channel.
-		mapTarget:       renderTarget{internalFormat: gl.RGB, format: gl.RGB},
-		overlayTarget:   renderTarget{internalFormat: gl.RGBA, format: gl.RGBA},
-		compositeTarget: renderTarget{internalFormat: gl.RGBA, format: gl.RGBA},
-		ClearColor:      Color{.25, .25, .5, 1},
+		// these are solid coloured
+		mapTarget:   renderTarget{internalFormat: gl.RGB, format: gl.RGB},
+		finalTarget: renderTarget{internalFormat: gl.RGB, format: gl.RGB},
+		ClearColor:  Color{.25, .25, .5, 1},
 	}
 }
 
@@ -130,15 +125,11 @@ func (c *Canvas) Process(size imgui.Vec2) {
 		c.render.DrawMap(size.X, size.Y)
 	}
 
-	if overlayDirty {
-		// A fully transparent clear shows that the layer holds no content.
-		c.overlayTarget.clear(size.X, size.Y, Color{})
-		c.render.DrawOverlay(size.X, size.Y)
-	}
-
 	if mapDirty || overlayDirty {
-		c.compositeTarget.bind(size.X, size.Y)
-		compositeDraw(c.mapTarget.texture, c.overlayTarget.texture)
+		// overlay over our map
+		c.blitMapToFinal(size.X, size.Y)
+		c.finalTarget.bind(size.X, size.Y)
+		c.render.DrawOverlay(size.X, size.Y)
 	}
 
 	gl.BindFramebuffer(gl.FRAMEBUFFER, 0)
@@ -152,7 +143,15 @@ func (c *Canvas) updateTextures(width, height float32) bool {
 
 	c.width, c.height = width, height
 	c.mapTarget.create(width, height)
-	c.overlayTarget.create(width, height)
-	c.compositeTarget.create(width, height)
+	c.finalTarget.create(width, height)
 	return true
+}
+
+// copies the cached map texture into the final tex
+func (c *Canvas) blitMapToFinal(width, height float32) {
+	w, h := int32(width), int32(height)
+	gl.BindFramebuffer(gl.READ_FRAMEBUFFER, c.mapTarget.frameBuffer)
+	gl.BindFramebuffer(gl.DRAW_FRAMEBUFFER, c.finalTarget.frameBuffer)
+	gl.BlitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST)
+	gl.BindFramebuffer(gl.FRAMEBUFFER, 0)
 }

@@ -6,7 +6,6 @@ import (
 	"sdmm/internal/platform"
 
 	"github.com/SpaiR/imgui-go"
-	"github.com/go-gl/gl/v3.3-core/gl"
 	"github.com/go-gl/glfw/v3.3/glfw"
 )
 
@@ -44,7 +43,7 @@ func (w *Window) runFrame() {
 }
 
 func (w *Window) startFrame() {
-	gl.Clear(gl.COLOR_BUFFER_BIT)
+	//gl.Clear(gl.COLOR_BUFFER_BIT)
 	platform.NewImGuiGLFWFrame()
 	imgui.NewFrame()
 	runLaterJobs()

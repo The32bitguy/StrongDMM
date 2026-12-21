@@ -169,11 +169,11 @@ func (r *Render) DrawMap(width, height float32) {
 
 // DrawOverlay draws everything which lives above the map: the hover tints of the tools which
 // don't care about the map layering, the flick animation and the area zone borders.
-//
-// The overlay is drawn into its own layer and composited over the map afterwards, so it is
-// blended against the map exactly once, no matter how many times a layer was redrawn.
+
+// //The overlay is drawn straight over a fresh copy of the cached map in the currently bound
+// target.
 func (r *Render) DrawOverlay(width, height float32) {
-	prepareOverlay()
+	prepare()
 	defer cleanup()
 
 	viewBounds := r.ViewportBounds(width, height)
@@ -192,17 +192,6 @@ func (r *Render) DrawOverlay(width, height float32) {
 func prepare() {
 	gl.Enable(gl.BLEND)
 	gl.BlendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
-	gl.BlendEquation(gl.FUNC_ADD)
-	gl.ActiveTexture(gl.TEXTURE0)
-}
-
-// prepareOverlay initializes the OpenGL state of the overlay layer.
-// The layer is composited over the map with a single "over" operation, so its color is
-// premultiplied by its coverage while it is drawn. That way the blending of the overlay
-// content doesn't depend on the order in which the layers are drawn or composed.
-func prepareOverlay() {
-	gl.Enable(gl.BLEND)
-	gl.BlendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 	gl.BlendEquation(gl.FUNC_ADD)
 	gl.ActiveTexture(gl.TEXTURE0)
 }

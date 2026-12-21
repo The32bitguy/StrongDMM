@@ -6,7 +6,9 @@ package render
 //     their own layer (the move tool needs those to tint a unit which stands between the other
 //     sprites of its layer);
 //   - the overlay layer, which holds everything which is stacked above the whole map: hover
-//     tints of the other tools, the flick animation, tile overlays and area borders.
+//     tints of the other tools, the flick animation, tile overlays and area borders. It has no
+//     texture of its own: whenever either layer changes, the canvas copies the cached map into
+//     the texture it shows and draws the overlay geometry straight on top.
 
 // layerCamera describes everything which moves the picture without changing its content.
 type layerCamera struct {
